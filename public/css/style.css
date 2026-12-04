@@ -1,0 +1,264 @@
+/* ==========================================================
+   style.css  -->  GLOBAL / SHARED STYLES (Tech Fest Theme)
+   ========================================================== */
+
+/* ---------- CSS VARIABLES (Neon Theme) ---------- */
+:root {
+    --bg-main: #0F172A;        /* Midnight Blue */
+    --bg-card: #1E293B;        /* Deep Slate */
+    --text-main: #F8FAFC;      /* Crisp White */
+    --text-muted: #94A3B8;     /* Light Silver */
+    --neon-cyan: #06B6D4;      /* Glowing Cyan */
+    --neon-purple: #8B5CF6;    /* Electric Purple */
+    --dark-border: #334155;    /* Subtle borders */
+}
+
+/* ---------- RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- BODY ---------- */
+html, body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+    background-color: var(--bg-card);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--dark-border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    color: var(--neon-cyan);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+}
+
+.nav-links a.active {
+    color: var(--neon-cyan);
+    border-bottom: 2px solid var(--neon-cyan);
+    padding-bottom: 3px;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero {
+    background: linear-gradient(135deg, var(--bg-main), var(--bg-card));
+    color: var(--text-main);
+    text-align: center;
+    padding: 80px 20px;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+}
+
+.hero p {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn, .btn-primary {
+    background-color: var(--neon-cyan);
+    color: var(--bg-main);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+}
+
+.btn:hover, .btn-primary:hover {
+    background-color: var(--neon-purple);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+}
+
+/* light outlined button (Back links etc.) */
+.btn-light {
+    background-color: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    padding: 10px 25px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-light:hover {
+    background-color: var(--neon-cyan);
+    color: var(--bg-main);
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+
+/* ---------- PAGE SECTION ---------- */
+.page-title {
+    text-align: center;
+    padding: 40px 20px 10px;
+}
+
+.page-title h2 {
+    font-size: 32px;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.page-title p {
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+/* ---------- EVENTS SECTION ---------- */
+.events {
+    padding: 50px 30px;
+    text-align: center;
+}
+
+.events h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: var(--text-main);
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* ---------- CARD ---------- */
+.card {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 12px;
+    width: 240px;
+    border: 1px solid var(--dark-border);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 8px 20px rgba(6, 182, 212, 0.15);
+}
+
+.card h3 {
+    color: var(--text-main);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.card-btn {
+    margin-top: 15px;
+    background-color: rgba(6, 182, 212, 0.1);
+    color: var(--neon-cyan);
+    padding: 8px 20px;
+    border: 1px solid var(--neon-cyan);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.card-btn:hover {
+    background-color: var(--neon-cyan);
+    color: var(--bg-main);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background-color: var(--bg-card);
+    color: var(--text-muted);
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    margin-bottom: 0;
+    width: 100%;
+    font-size: 14px;
+    border-top: 1px solid var(--dark-border);
+}
+
+/* ---------- UTILITIES & RESPONSIVE ---------- */
+.hidden { display: none !important; }
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .nav-links a {
+        margin: 0 10px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 320px;
+    }
+}

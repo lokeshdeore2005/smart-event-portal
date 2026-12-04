@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Event Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #1a2035;
+      font-family: 'Segoe UI', 'Inter', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      color: #f8fafc;
+    }
+
+    /* Static Tilted Certificate Wall (No Floating/Scrolling) */
+    .cert-wall {
+      position: fixed;
+      inset: -18%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      transform: rotate(-8deg) scale(1.06);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55; /* Bright Classic Parchment */
+    }
+
+    .cert-row {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .cert-row:nth-child(even) {
+      transform: translateX(70px);
+    }
+
+    /* Classic Parchment Certificate Card */
+    .p-cert {
+      flex: 0 0 230px;
+      height: 152px;
+      background: linear-gradient(145deg, #fffdf7 0%, #f6eedc 60%, #efe2c6 100%);
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      color: #1e293b;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .p-cert-inner {
+      width: 100%;
+      height: 100%;
+      border: 2px solid #c59d5f;
+      outline: 1px solid #d4af37;
+      outline-offset: -5px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+    }
+
+    .p-cert-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #926c2d;
+      text-transform: uppercase;
+    }
+
+    .p-cert-sub {
+      font-size: 6.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .p-cert-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid rgba(197, 157, 95, 0.5);
+      padding-bottom: 3px;
+      margin: 2px 10px;
+    }
+
+    .p-cert-event {
+      font-size: 7.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .p-cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 4px;
+    }
+
+    .p-qr {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .p-qr svg {
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      padding: 2px;
+      border: 1px solid #cbd5e1;
+      border-radius: 2px;
+    }
+
+    .p-verified {
+      font-size: 5px;
+      font-weight: 700;
+      color: #059669;
+      letter-spacing: 0.5px;
+    }
+
+    .p-seal {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde68a, #d97706 70%, #92400e);
+      border: 1.5px dashed #fef3c7;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: #fffbeb;
+      font-weight: 800;
+    }
+
+    .p-sig {
+      text-align: right;
+    }
+
+    .p-sig-line {
+      font-family: 'Dancing Script', cursive;
+      font-size: 10px;
+      color: #1e293b;
+      border-bottom: 1px solid #94a3b8;
+      padding: 0 4px;
+    }
+
+    .p-sig-label {
+      font-size: 5.5px;
+      color: #64748b;
+      margin-top: 1px;
+    }
+
+    /* Dark Vignette & Ambient Glow */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, rgba(26, 32, 53, 0.85) 0%, rgba(26, 32, 53, 0.5) 55%, rgba(15, 23, 42, 0.75) 100%),
+        radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.22), transparent 55%);
+    }
+
+    /* Center Hero Card with Netflix-Style Rise Entrance */
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      width: 90%;
+      max-width: 600px;
+      padding: 50px 42px;
+      text-align: center;
+      background: rgba(24, 30, 52, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(139, 92, 246, 0.18);
+      opacity: 0;
+      transform: translateY(55px) scale(0.95);
+      animation: netflixRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #A8C9C8; /* Tera Powder Blue */
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: itemFadeUp 0.65s ease-out 0.25s forwards;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 34px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: itemFadeUp 0.65s ease-out 0.45s forwards;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #8b5cf6, #9333ea);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: itemFadeUp 0.65s ease-out 0.65s forwards;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(139, 92, 246, 0.6);
+    }
+
+    /* Glossy Sheen Sweep on Button */
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: sheenSweep 1.2s ease-out 1.25s forwards;
+    }
+
+    @keyframes netflixRise {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes itemFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sheenSweep {
+      to {
+        left: 160%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-card {
+        padding: 36px 24px;
+      }
+      .p-cert {
+        flex: 0 0 190px;
+        height: 130px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Static Classic Parchment Certificate Wall -->
+  <div class="cert-wall" id="certWall"></div>
+
+  <!-- Vignette Overlay -->
+  <div class="vignette"></div>
+
+  <!-- Center Card -->
+  <div class="hero-card">
+    <h1 class="hero-title">Smart Event Certificate<br>Generator &amp; Verification Portal</h1>
+    <p class="hero-subtitle">Generate bulk certificates securely with QR verification.</p>
+    <a href="dashboard.html" class="cta-btn">Let's Go!!!</a>
+  </div>
+
+  <script>
+    const samples = [
+      { name: "Aarav Sharma", event: "National Hackathon 2026" },
+      { name: "Sneha Patil", event: "Cybersecurity Week" },
+      { name: "Rohan Deshmukh", event: "Python Magic Workshop" },
+      { name: "Priya Kulkarni", event: "JAVAX Coding Sprint" },
+      { name: "Karan Joshi", event: "AI & Cloud Bootcamp" },
+      { name: "Neha Verma", event: "CODEX Tech Fest" },
+      { name: "Aditya More", event: "Web Dev Summit" },
+      { name: "Ananya Nair", event: "Hello Developers Conf" }
+    ];
+
+    const qrSVG = `
+      <svg viewBox="0 0 24 24" fill="#0f172a">
+        <rect x="2" y="2" width="7" height="7" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <rect x="4" y="4" width="3" height="3"/>
+        <rect x="15" y="2" width="7" height="7" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <rect x="17" y="4" width="3" height="3"/>
+        <rect x="2" y="15" width="7" height="7" fill="none" stroke="#0f172a" stroke-width="2"/>
+        <rect x="4" y="17" width="3" height="3"/>
+        <rect x="11" y="11" width="3" height="3"/>
+        <rect x="16" y="12" width="2" height="4"/>
+        <rect x="12" y="17" width="4" height="2"/>
+        <rect x="18" y="18" width="4" height="4"/>
+      </svg>`;
+
+    const wall = document.getElementById("certWall");
+    const totalRows = 6;
+    const certsPerRow = 8;
+
+    for (let r = 0; r < totalRows; r++) {
+      const row = document.createElement("div");
+      row.className = "cert-row";
+
+      for (let c = 0; c < certsPerRow; c++) {
+        const item = samples[(r * 3 + c) % samples.length];
+        const card = document.createElement("div");
+        card.className = "p-cert";
+        card.innerHTML = `
+          <div class="p-cert-inner">
+            <div>
+              <div class="p-cert-title">Certificate of Achievement</div>
+              <div class="p-cert-sub">Proudly Presented To</div>
+            </div>
+            <div class="p-cert-name">${item.name}</div>
+            <div class="p-cert-event">${item.event}</div>
+            <div class="p-cert-footer">
+              <div class="p-qr">
+                ${qrSVG}
+                <span class="p-verified">✓ VERIFIED</span>
+              </div>
+              <div class="p-seal">★</div>
+              <div class="p-sig">
+                <div class="p-sig-line">Organizer</div>
+                <div class="p-sig-label">Authorized Sign</div>
+              </div>
+            </div>
+          </div>`;
+        row.appendChild(card);
+      }
+      wall.appendChild(row);
+    }
+  </script>
+</body>
+</html>

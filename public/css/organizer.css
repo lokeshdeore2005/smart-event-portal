@@ -1,0 +1,148 @@
+/* ==========================================================
+   organizer.css  -->  ORGANIZER DASHBOARD (Tech Fest Theme)
+   ========================================================== */
+
+/* ---------- FORM ELEMENTS (SaaS Look) ---------- */
+.dash-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.dash-form input[type="text"],
+.dash-form input[type="date"],
+.dash-form select,
+.dash-form textarea,
+.dash-form input[type="file"] {
+    width: 100%;
+    padding: 14px 16px;
+    background-color: rgba(15, 23, 42, 0.6); /* Darker inset background */
+    border: 1px solid var(--dark-border);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-size: 15px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.dash-form input:focus,
+.dash-form select:focus,
+.dash-form textarea:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+    background-color: rgba(15, 23, 42, 0.9);
+}
+
+.dash-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.small-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: -10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hint {
+    color: var(--neon-purple);
+    font-size: 13px;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* ---------- PARTICIPANT PANEL & CONTROLS ---------- */
+.part-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--dark-border);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.org-cert-controls {
+    background: rgba(15, 23, 42, 0.5);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--dark-border);
+}
+
+.org-cert-controls select {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--dark-border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.org-cert-controls select:focus {
+    border-color: var(--neon-purple);
+}
+
+/* ---------- PARTICIPANT LIST ITEMS ---------- */
+#partList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#partList div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-main);
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--dark-border);
+    transition: all 0.3s ease;
+}
+
+#partList div:hover {
+    border-color: var(--neon-cyan);
+    transform: translateX(5px);
+    box-shadow: -4px 4px 15px rgba(6, 182, 212, 0.1);
+}
+
+/* Empty State for Participants */
+#partList:empty::after {
+    content: "No participants registered yet.";
+    display: block;
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed var(--dark-border);
+    border-radius: 8px;
+}
+
+/* Messages */
+.dash-msg {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    display: none;
+}
+
+.dash-msg.success {
+    display: block;
+    background: rgba(16, 185, 129, 0.1);
+    color: #10B981;
+    border: 1px solid #10B981;
+}
+
+.dash-msg.error {
+    display: block;
+    background: rgba(239, 68, 68, 0.1);
+    color: #EF4444;
+    border: 1px solid #EF4444;
+}

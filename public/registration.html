@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration | Smart Event Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/registration.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">🎓 Event Portal</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="events.html" class="active">Events</a>
+            <a href="certificate.html">Certificate</a>
+            <a href="login.html">Login</a>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADING -->
+    <div class="page-title">
+        <h2>Event Registration</h2>
+        <p>Fill the details below to register for the selected event.</p>
+    </div>
+
+    <!-- REGISTRATION FORM WRAPPER -->
+    <div class="form-wrapper">
+        <div class="form-box glass">
+
+            <div class="selected-event">
+                Event Name: <span id="selectedEvent" style="color: var(--neon-cyan); font-weight: bold;">Not Selected</span>
+            </div>
+
+            <div id="successMsg" class="dash-msg"></div>
+
+            <form id="registrationForm" novalidate class="dash-form">
+                
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" placeholder="Enter your full name">
+                <span class="error" id="errName"></span>
+
+                <label for="rollNo">Roll Number *</label>
+                <input type="text" id="rollNo" placeholder="Enter your roll number">
+                <span class="error" id="errRoll"></span>
+
+                <label for="prn">PRN *</label>
+                <input type="text" id="prn" placeholder="Enter your PRN">
+                <span class="error" id="errPrn"></span>
+
+                <label for="email">Email *</label>
+                <input type="text" id="email" placeholder="example@gmail.com">
+                <span class="error" id="errEmail"></span>
+
+                <label for="role">Select Role *</label>
+                <select id="role">
+                    <option value="">-- Select Role --</option>
+                    <option value="student">Student</option>
+                    <option value="organizer">Organizer</option>
+                </select>
+                <span class="error" id="errRole"></span>
+
+                <label for="eventName">Event Name (auto filled)</label>
+                <input type="text" id="eventName" readonly style="background: rgba(0,0,0,0.2); color: var(--text-muted); cursor: not-allowed;">
+
+                <label for="college">College Name *</label>
+                <input type="text" id="college" placeholder="e.g. RCPIT Shirpur">
+                <span class="error" id="errCollege"></span>
+
+                <label for="branch">Branch *</label>
+                <select id="branch">
+                    <option value="">-- Select Branch --</option>
+                    <option>Information Technology</option>
+                    <option>Computer Engineering</option>
+                    <option>Electronics &amp; Telecommunication</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                </select>
+                <span class="error" id="errBranch"></span>
+
+                <label for="year">Year *</label>
+                <select id="year">
+                    <option value="">-- Select Year --</option>
+                    <option>First Year</option>
+                    <option>Second Year</option>
+                    <option>Third Year</option>
+                    <option>Final Year</option>
+                </select>
+                <span class="error" id="errYear"></span>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Submit Registration</button>
+                    <a href="events.html" class="btn-light">Back to Events</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Smart Event Portal | 👁️ Website Views: <span id="visitorCount">…</span></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/registration.js"></script>
+    <div id="successModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
+    <div style="background: var(--bg-main, #1e1e2f); padding: 40px 60px; border-radius: 15px; text-align: center; border: 2px solid #28a745; box-shadow: 0 0 30px rgba(40, 167, 69, 0.4); transform: scale(0.8); animation: popIn 0.3s forwards ease-out;">
+        <div style="font-size: 70px; line-height: 1; margin-bottom: 15px; text-shadow: 0 0 20px #28a745;">✅</div>
+        <h2 style="color: #fff; margin: 0; font-size: 24px;">Successfully Registered!</h2>
+        <p style="color: #aaa; margin-top: 10px; font-size: 16px;">You are now enrolled for this event.</p>
+    </div>
+</div>
+<style>
+    @keyframes popIn { to { transform: scale(1); } }
+</style>
+</body>
+</html>
