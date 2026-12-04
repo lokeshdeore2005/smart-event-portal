@@ -1,4 +1,6 @@
-# EventWise Portal
+# Smart Event Certificate Generator...
+## 🌐 Live Demo
+👉 **[Open Smart Event Portal](https://smart-event-portal-public.vercel.app)**
 
 I have an existing semester project called:
 
