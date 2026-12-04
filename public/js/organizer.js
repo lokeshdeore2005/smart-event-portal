@@ -209,6 +209,7 @@ if (createForm) {
     }
     toast(res.error ? res.error.message : "Event created!");
     if (!res.error) {
+      showEventSuccessPopup("Event Created Successfully!");
       e.target.reset();
       loadMyEvents();
       loadHackathons();
@@ -717,3 +718,29 @@ async function loadAnalyticsChart() {
 }
 
 loadAnalyticsChart();
+function showEventSuccessPopup(message = "Event Created Successfully!") {
+  const popup = document.createElement("div");
+  popup.textContent = "✅ " + message;
+  popup.style.cssText = `
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    background: #1a2035;
+    color: #A8C9C8;
+    border: 2px solid #8b5cf6;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    transition: opacity 0.3s ease;
+  `;
+
+  document.body.appendChild(popup);
+
+  setTimeout(() => {
+    popup.style.opacity = "0";
+    setTimeout(() => popup.remove(), 300);
+  }, 3000);
+}
